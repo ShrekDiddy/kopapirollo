@@ -1,0 +1,32 @@
+body{
+    background-color: rgb(207, 201, 201);
+}
+.container{
+    width: 600px;
+    text-align: center;
+    justify-content: center;
+    padding: 100px;
+    background-color: white;
+    box-shadow: green transparent;
+}
+h1, h2{
+    
+    color: green;
+}
+.point{
+    color: red;
+    text-shadow:red transparent 2px;
+}
+p{
+    color: green;
+}
+img{
+    display: inline;
+    width: 100px;
+}
+.kijelolt{
+    border: 0px solid red;
+}
+#ujrainditas{
+    opacity: 0%;
+}
