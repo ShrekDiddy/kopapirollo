@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="page-layout">
     <section class="container">
         <h1>Kő - Papír - Olló</h1>
         <h2>Válassz!</h2>
@@ -20,13 +21,48 @@
             <img src="" alt="" id="gepValasztott">
         </div>
         <h1 id="eredmeny">Eredmény: te nyertél!</h1>
-        <h1 id="ujrainditas">Újraindítod a játékot?</h1>
-        <button id="ujrainditas" onclick="restart()">Restart</button>
+        <h1 id="restartSzoveg">Újraindítod a játékot?</h1>
+        <button id="restartGomb" onclick="restart()">Restart</button>
         <p>Te pontod</p>
         <p class="point" id="userPont">0</p>
         <p>Gép pontja</p>
         <p class="point" id="computerPont">0</p>
     </section>
+    <aside class="account-card">
+
+    <p class="account-intro">
+        Regisztrálj vagy jelentkezz be!
+    </p>
+
+    <form id="accountForm">
+
+        <label for="username">Felhasználónév</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="Felhasználónév"
+            required
+        >
+
+        <label for="email">E-mail cím</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="pelda@email.com"
+            required
+        >
+
+        <button type="button" id="registerButton">
+            Regisztráció
+        </button>
+
+        <button type="button" id="loginButton">
+            Bejelentkezés
+        </button>
+
+    </form>
+    </aside>
+</main>
 
     <script src="script.js"></script>
 </body>
