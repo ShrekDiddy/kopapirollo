@@ -75,30 +75,49 @@ function jatek(userChoice) {
 function restart() {
 
     
-    userPoint = 0;
-    computerPoint = 0;
-    gameOver = false;
+    userPoint = 0
+    computerPoint = 0
+    gameOver = false
 
-    document.getElementById("userPont").innerHTML = userPoint;
-    document.getElementById("computerPont").innerHTML = computerPoint;
-
-    
-    document.getElementById("eredmeny").innerHTML = "Eredmény: Válassz!";
+    document.getElementById("userPont").innerHTML = userPoint
+    document.getElementById("computerPont").innerHTML = computerPoint
 
     
-    document.getElementById("ko").style.borderWidth = "0px";
-    document.getElementById("papir").style.borderWidth = "0px";
-    document.getElementById("ollo").style.borderWidth = "0px";
+    document.getElementById("eredmeny").innerHTML = "Eredmény: Válassz!"
 
     
-    document.getElementById("ko").style.pointerEvents = "auto";
-    document.getElementById("papir").style.pointerEvents = "auto";
-    document.getElementById("ollo").style.pointerEvents = "auto";
+    document.getElementById("ko").style.borderWidth = "0px"
+    document.getElementById("papir").style.borderWidth = "0px"
+    document.getElementById("ollo").style.borderWidth = "0px"
 
     
-    document.getElementById("gepValasztott").src = "";
-
+    document.getElementById("ko").style.pointerEvents = "auto"
+    document.getElementById("papir").style.pointerEvents = "auto"
+    document.getElementById("ollo").style.pointerEvents = "auto"
     
-    document.getElementById("restartSzoveg").style.display = "none";
-    document.getElementById("restartGomb").style.display = "none";
+    document.getElementById("restartSzoveg").style.display = "none"
+    document.getElementById("restartGomb").style.display = "none"
+}
+function bejelentkezes(){
+    let email = document.getElementById("email").value
+    let nev = document.getElementById("username").value
+
+    if(email == "" || nev == "")
+    {
+        document.getElementById("uzenet").innerHTML ="Kérem töltse ki mindkét mezőt"
+    }
+
+    else if (!email.includes("@gmail.com"))
+    {
+        document.getElementById("uzenet").innerHTML ="Nem megfelelő email"
+    }
+    else if (nev.length < 8 || nev.length > 20)
+    {
+        document.getElementById("uzenet").innerHTML ="Nem megfelelő felhasználónév(8 és 20 karakter között)"
+    }
+    else
+    {
+        document.getElementById("uzenet").innerHTML ="Sikeres bejelentkezés"
+        document.getElementById("uzenet").style.color = "green"
+    }
 }

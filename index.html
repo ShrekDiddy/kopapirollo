@@ -37,30 +37,21 @@
     <form id="accountForm">
 
         <label for="username">Felhasználónév</label>
-        <input
-            type="text"
-            id="username"
-            placeholder="Felhasználónév"
-            required
-        >
+        <input type="text" id="username" placeholder="Felhasználónév" required>
 
         <label for="email">E-mail cím</label>
-        <input
-            type="email"
-            id="email"
-            placeholder="pelda@email.com"
-            required
-        >
+        <input type="email" id="email" placeholder="pelda@gmail.com" required>
 
         <button type="button" id="registerButton">
             Regisztráció
         </button>
 
-        <button type="button" id="loginButton">
+        <button type="button" id="loginButton" onclick="bejelentkezes()">
             Bejelentkezés
         </button>
 
     </form>
+    <p id="uzenet"></p>
     </aside>
 </main>
 
