@@ -3,6 +3,13 @@ let userPoint = 0;
 let computerPoint = 0;
 let gameOver = false;
 
+let users = [
+    {
+        usernev: "superadmin",
+        useremail: "superadmin@admin.hu"
+    }
+]
+
 function jatek(userChoice) {
 
     if (gameOver) return;
@@ -40,7 +47,7 @@ function jatek(userChoice) {
         userPoint++;
 
         document.getElementById("userPont").innerHTML = userPoint;
-        document.getElementById("eredmeny").innerHTML = "Eredmény: Te nyertél";
+        document.getElementById("eredmeny").innerHTML = `Eredmény: ${usernev} nyert`;
     }
 
     else {
@@ -99,25 +106,41 @@ function restart() {
     document.getElementById("restartGomb").style.display = "none"
 }
 function bejelentkezes(){
+    
+   
+}
+function regisztracio(){
+
     let email = document.getElementById("email").value
     let nev = document.getElementById("username").value
 
-    if(email == "" || nev == "")
+    if(!users.includes(nev))
     {
-        document.getElementById("uzenet").innerHTML ="Kérem töltse ki mindkét mezőt"
-    }
+        if(email == "" || nev == "")
+        {
+            document.getElementById("uzenet").innerHTML ="Kérem töltse ki mindkét mezőt"
+        }
 
     else if (!email.includes("@gmail.com"))
-    {
-        document.getElementById("uzenet").innerHTML ="Nem megfelelő email"
-    }
+        {
+            document.getElementById("uzenet").innerHTML ="Nem megfelelő email"
+        }
     else if (nev.length < 8 || nev.length > 20)
-    {
-        document.getElementById("uzenet").innerHTML ="Nem megfelelő felhasználónév(8 és 20 karakter között)"
-    }
+        {
+            document.getElementById("uzenet").innerHTML ="Nem megfelelő felhasználónév(8 és 20 karakter között)"
+        }
     else
-    {
-        document.getElementById("uzenet").innerHTML ="Sikeres bejelentkezés"
-        document.getElementById("uzenet").style.color = "green"
+        {
+            document.getElementById("uzenet").innerHTML ="Sikeres bejelentkezés"
+            document.getElementById("uzenet").style.color = "green"
+            users.push({usernev: nev, email: email})
+            console.log(users)
+        }
     }
+    else if(users.includes(nev))
+    {
+        document.getElementById("uzenet").innerHTML ="A fiók már létezik"
+    }
+
+    
 }
